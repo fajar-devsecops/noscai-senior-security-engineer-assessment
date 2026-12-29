@@ -621,8 +621,8 @@ The following checks were performed:
 
 | Check | Result |
 |---|---|
-| Terraform CLI availability | Available |
-| `terraform fmt -check -diff` | Passed; no formatting changes reported |
+| Terraform CLI availability | Available; v1.16.3 |
+| `terraform fmt -check` | Passed |
 | `terraform init -backend=false -input=false` | Successful |
 | AWS provider installation | hashicorp/aws v6.75.0 |
 | `terraform validate` | Passed |
@@ -633,16 +633,24 @@ No `terraform apply` or AWS deployment was performed.
 
 ### TypeScript validation
 
+The supplied challenge does not include a `package.json`, `tsconfig.json`, or application dependencies. To validate the remediation without modifying the challenge repository, an isolated test environment was created outside the repository.
+
 | Check | Result |
 |---|---|
-| Node.js availability | Available |
-| npm availability | Available |
-| TypeScript compiler | Not available |
-| `package.json` | Not supplied |
-| `tsconfig.json` | Not supplied |
-| Automated unit/integration tests | Not performed |
+| Node.js | v24.10.0 |
+| npm | v11.6.1 |
+| TypeScript compiler | v5.7.3; strict compilation passed |
+| Express / jsonwebtoken dependencies | Installed in isolated test environment |
+| Runtime test: missing JWT rejection | Passed |
+| Runtime test: forged JWT rejection | Passed |
+| Runtime test: valid JWT acceptance and tenant filter | Passed |
+| Runtime test: parameterized document ID | Passed |
+| Runtime test: unsupported sort rejection | Passed |
+| Runtime test: allowlisted sort acceptance | Passed |
 
-The TypeScript changes were reviewed at source level. Compilation and runtime behavior remain unverified because the supplied challenge does not include the application dependencies or project configuration.
+All six runtime security tests passed using a mocked database implementation. These tests verify route behavior under the tested scenarios; they do not constitute database integration tests or prove tenant membership and document-level authorization against a production identity and data model.
+
+The isolated test harness and its dependencies were kept outside the submission repository. No application database or live service was available for integration testing.
 
 ### Scope limitations
 
