@@ -93,6 +93,16 @@ resource "aws_iam_policy" "doc_service_policy" {
 }
 
 # Only the application security group may access PostgreSQL.
+variable "vpc_id" {
+  description = "VPC where the application and PostgreSQL security groups reside."
+  type        = string
+
+  validation {
+    condition     = can(regex("^vpc-[0-9a-f]+$", var.vpc_id))
+    error_message = "Provide a valid AWS VPC ID."
+  }
+}
+
 variable "application_security_group_id" {
   description = "Security group ID attached to the authorized application workload."
   type        = string
@@ -106,6 +116,7 @@ variable "application_security_group_id" {
 resource "aws_security_group" "postgres_sg" {
   name        = "postgres-sg"
   description = "PostgreSQL access restricted to the application workload."
+  vpc_id      = var.vpc_id
 
   ingress {
     description     = "PostgreSQL from application security group only"

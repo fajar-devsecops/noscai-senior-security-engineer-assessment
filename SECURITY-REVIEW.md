@@ -20,7 +20,7 @@ The most significant risks are:
 - IAM permissions are excessively broad.
 - PostgreSQL ingress accepts traffic from all IPv4 addresses.
 
-In a multi-tenant medical SaaS environment, these weaknesses could expose patient-related documents, compromise tenant confidentiality, enable unauthorized database operations, or increase the impact of a compromised application identity.
+In a multi-tenant medical SaaS environment, these weaknesses could expose patient-related documents, compromise tenant confidentiality, enable unauthorized data access, or increase the impact of a compromised application identity.
 
 The proposed fixes are included in:
 
@@ -61,9 +61,9 @@ The assessment is limited to the supplied synthetic snippets. AWS account-level 
 
 | Severity | Count |
 |---|---:|
-| Critical | 2 |
-| High | 6 |
-| Medium | 2 |
+| Critical | 1 |
+| High | 5 |
+| Medium | 4 |
 | Low | 0 |
 
 ### Findings table
@@ -72,13 +72,13 @@ The assessment is limited to the supplied synthetic snippets. AWS account-level 
 |---|---|---|---|
 | F-01 | Critical | JWT Signature Not Verified | TypeScript API |
 | F-02 | High | SQL Injection in Document ID | TypeScript API |
-| F-03 | Critical | Missing Tenant-Level Authorization | TypeScript API |
+| F-03 | High | Missing Tenant-Level Authorization | TypeScript API |
 | F-04 | Medium | SQL Injection Through Sort Parameter | TypeScript API |
 | F-05 | High | Public S3 Bucket ACL | AWS S3 |
 | F-06 | High | Excessive IAM Permissions | AWS IAM |
 | F-07 | High | PostgreSQL Open to All IPv4 Addresses | AWS Security Group |
-| F-08 | High | Sensitive Document Data Exposure | TypeScript API |
-| F-09 | High | Authorization Header Exposure in Logs | TypeScript API |
+| F-08 | Medium | Sensitive Document Data Exposure | TypeScript API |
+| F-09 | Medium | Authorization Header Exposure in Logs | TypeScript API |
 | F-10 | Medium | Internal Error and Stack Trace Disclosure | TypeScript API |
 
 ---
@@ -174,7 +174,7 @@ The document ID is passed separately as a query parameter.
 
 ### F-03 — Missing Tenant-Level Authorization
 
-**Severity: Critical**
+**Severity: High**
 
 **Affected code:** Original document retrieval SQL query.
 
@@ -412,7 +412,7 @@ The new Terraform configuration accepts an application security group ID and res
 
 ### F-08 — Sensitive Document Data Exposure
 
-**Severity: High**
+**Severity: Medium**
 
 **Affected code:** Original document SELECT statement and API response.
 
@@ -466,7 +466,7 @@ The API no longer returns the decoded token payload.
 
 ### F-09 — Authorization Header Exposure in Logs
 
-**Severity: High**
+**Severity: Medium**
 
 **Affected code:** Original `src/routes/documents.ts`, error handler.
 
