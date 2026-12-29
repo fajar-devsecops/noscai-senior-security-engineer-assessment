@@ -1,0 +1,24 @@
+# Terraform working directory
+**/.terraform/*
+
+# Terraform state and local plans
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+
+# Node dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Local assessment backups
+/original/
