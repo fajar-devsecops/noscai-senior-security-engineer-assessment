@@ -27,7 +27,7 @@ The proposed fixes are included in:
 - `src/routes/documents.ts`
 - `infra/documents_storage.tf`
 
-The Terraform configuration passed `terraform validate` using AWS provider v6.75.0. TypeScript compilation and automated tests could not be performed because the supplied challenge does not include a Node.js project manifest, TypeScript configuration, or dependencies.
+The Terraform configuration passed `terraform validate` using AWS provider v6.75.0. The TypeScript remediation passed strict compilation and six isolated runtime security tests using a mocked database. Database integration testing and validation against the actual identity-provider configuration remain outstanding.
 
 ---
 
@@ -150,7 +150,7 @@ The exact impact depends on the database driver, database permissions, and SQL e
 
 **Business impact**
 
-Successful exploitation could expose document records beyond the requested resource, retrieve sensitive clinical information, or potentially modify database contents if the database identity has sufficient privileges.
+Successful exploitation could manipulate the intended SQL query and expose document records beyond the requested resource. The exact impact depends on the database driver, SQL execution context, and database permissions. The supplied snippet does not establish that database modification is possible.
 
 **Recommendation**
 
@@ -677,4 +677,4 @@ The most urgent remediation priorities are to enforce JWT signature verification
 
 The proposed changes address the visible weaknesses in the supplied snippets while identifying assumptions that must be confirmed against the real application architecture.
 
-The Terraform configuration passed static validation. TypeScript compilation and runtime testing remain outstanding due to the limited project files supplied for this challenge.
+The Terraform configuration passed static validation. The TypeScript remediation passed strict compilation and six isolated runtime security tests. Database integration, production identity-provider validation, and live infrastructure testing remain outstanding.
